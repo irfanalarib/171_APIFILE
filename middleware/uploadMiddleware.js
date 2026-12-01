@@ -24,3 +24,13 @@ const fileFilter = (req, file, cb) => {
     cb(new Error("Hanya file JPG, JPEG, dan PNG yang diperbolehkan."));
   }
 };
+
+const upload = multer({
+  storage: storage,
+  fileFilter: fileFilter,
+  limits: {
+    fileSize: 2 * 1024 * 1024
+  }
+});
+
+module.exports = upload;
