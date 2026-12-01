@@ -29,3 +29,5 @@ router.put(
   komikController.update
 );
 router.delete("/komik/:id", authMiddleware, komikController.remove);
+
+module.exports = router;
